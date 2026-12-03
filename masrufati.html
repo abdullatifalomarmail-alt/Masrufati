@@ -553,8 +553,8 @@ function alerts() {
   Object.keys(s.budgets || {}).forEach(function (c) {
     var b = s.budgets[c], sp = spend[c] || 0; if (!(b > 0)) return;
     var nums = fmtSYP(sp) + ' / ' + fmtSYP(b);
-    if (sp >= b) out.push({ k: 'b:' + c + ':o', c: 'expense', x: t(c) + ': ' + t('over budget') + ' (' + nums + ')' });
-    else if (sp >= b * 0.8) out.push({ k: 'b:' + c + ':n', c: 'warn', x: t(c) + ': ' + Math.round(sp / b * 100) + '% ' + t('of budget used') + ' (' + nums + ')' });
+    if (sp >= b) out.push({ k: 'b:' + c + ':o:' + Math.round(sp), c: 'expense', x: t(c) + ': ' + t('over budget') + ' (' + nums + ')' });
+    else if (sp >= b * 0.8) out.push({ k: 'b:' + c + ':n:' + Math.round(sp), c: 'warn', x: t(c) + ': ' + Math.round(sp / b * 100) + '% ' + t('of budget used') + ' (' + nums + ')' });
   });
   state.debts.forEach(function (d) {
     if (d.kind !== 'owe' || !debtRemaining(d) || !d.due) return;
@@ -570,7 +570,7 @@ function alertsHtml() {
 }
 function showNote(x) {
   try {
-    if (navigator.serviceWorker && /^https?:/.test(location.protocol)) { navigator.serviceWorker.ready.then(function (r) { return r.showNotification('Masrufati', { body: x, icon: 'icon-5-coins.png', vibrate: [200, 100, 200], silent: false, renotify: true, tag: 'masrufati-' + x.length }); }).catch(function () {}); }
+    if (navigator.serviceWorker && /^https?:/.test(location.protocol)) { navigator.serviceWorker.ready.then(function (r) { return r.showNotification('Masrufati', { body: x, icon: 'icon-5-coins.png', vibrate: [200, 100, 200], silent: false, renotify: true, tag: 'masrufati-alert' }); }).catch(function () {}); }
     else new Notification('Masrufati', { body: x });
   } catch (e) {}
 }
@@ -589,7 +589,7 @@ function curPreset() { var k = 'classic'; try { k = localStorage.getItem('daftar
 function beep(c, t0, f, d, w) {
   var o = c.createOscillator(), g = c.createGain();
   o.type = w || 'sine'; o.frequency.value = f;
-  g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(w === 'square' ? 0.35 : 0.6, t0 + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t0 + d);
+  g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(w === 'square' ? 0.6 : 0.95, t0 + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t0 + d);
   o.connect(g); g.connect(c.destination); o.start(t0); o.stop(t0 + d + 0.05);
 }
 function loadTone() { try { return JSON.parse(localStorage.getItem('daftar-tone') || 'null'); } catch (e) { return null; } }
@@ -627,6 +627,7 @@ function unlockAudio() {
   c.resume().then(function () { if (c.state === 'running' && pendingTone !== null) { var u = pendingTone; pendingTone = null; playAlertTone(u); } }).catch(function () {});
 }
 ['pointerdown', 'touchstart', 'keydown', 'click'].forEach(function (ev) { document.addEventListener(ev, unlockAudio, { passive: true }); });
+document.addEventListener('visibilitychange', function () { if (!document.hidden) notifyAlerts(); });
 function notifyAlerts() {
   var day = todayStr(), st = {};
   try { st = JSON.parse(localStorage.getItem('daftar-alerts') || '{}'); } catch (e) {}
@@ -635,7 +636,7 @@ function notifyAlerts() {
   if (!fresh.length) return;
   fresh.forEach(function (a) { st.k[a.k] = 1; });
   try { localStorage.setItem('daftar-alerts', JSON.stringify(st)); } catch (e) {}
-  if (window.Notification && Notification.permission === 'granted') fresh.forEach(function (a) { showNote(a.x); });
+  if (window.Notification && Notification.permission === 'granted') showNote(fresh.map(function (a) { return a.x; }).join('\n'));
   playAlertTone(fresh.some(function (a) { return a.c === 'expense'; }));
   setTimeout(function () { toast(fresh[0].x); }, 2900);
 }
