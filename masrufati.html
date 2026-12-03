@@ -263,6 +263,7 @@ select { appearance: auto; }
 <div id="modalRoot" hidden></div>
 <div class="toast" id="toast" role="status" hidden></div>
 <input type="file" id="importFile" accept=".json,application/json" hidden>
+<input type="file" id="toneFile" accept="audio/*" hidden>
 
 <script>
 (function () {
@@ -545,7 +546,7 @@ function voiceApply(txt) {
     closeModal(); commit(); toast(t('Transaction added'));
   });
 }
-Object.assign(AR, {'Try again': 'حاول مجدداً', 'Payment': 'دفعة', 'No open debt matches that name.': 'لا يوجد دين مفتوح بهذا الاسم.', 'over budget': 'تجاوزت الميزانية', 'of budget used': 'من الميزانية مستخدم', 'Missed payment': 'دفعة فائتة', 'Monthly budgets': 'الميزانيات الشهرية', 'Get an alert at 80% and when a category goes over. Amounts in SYP per month. Leave blank for no limit.': 'تنبيه عند ٨٠٪ وعند تجاوز الفئة للحد. المبالغ بالليرة شهرياً. اتركه فارغاً لعدم وجود حد.', 'Save budgets': 'حفظ الميزانيات', 'Budgets saved': 'تم حفظ الميزانيات', 'Notifications': 'الإشعارات', 'Turn on notifications': 'تفعيل الإشعارات', 'Alerts appear on the Overview and Debts tabs. Phone notifications work only while the app is open.': 'تظهر التنبيهات في تبويبي النظرة العامة والديون. إشعارات الهاتف تعمل فقط والتطبيق مفتوح.', 'Notifications are on': 'الإشعارات مفعّلة'});
+Object.assign(AR, {'Try again': 'حاول مجدداً', 'Payment': 'دفعة', 'No open debt matches that name.': 'لا يوجد دين مفتوح بهذا الاسم.', 'over budget': 'تجاوزت الميزانية', 'of budget used': 'من الميزانية مستخدم', 'Missed payment': 'دفعة فائتة', 'Monthly budgets': 'الميزانيات الشهرية', 'Get an alert at 80% and when a category goes over. Amounts in SYP per month. Leave blank for no limit.': 'تنبيه عند ٨٠٪ وعند تجاوز الفئة للحد. المبالغ بالليرة شهرياً. اتركه فارغاً لعدم وجود حد.', 'Save budgets': 'حفظ الميزانيات', 'Budgets saved': 'تم حفظ الميزانيات', 'Notifications': 'الإشعارات', 'Turn on notifications': 'تفعيل الإشعارات', 'Alerts appear on the Overview and Debts tabs. Phone notifications work only while the app is open.': 'تظهر التنبيهات في تبويبي النظرة العامة والديون. إشعارات الهاتف تعمل فقط والتطبيق مفتوح.', 'Notifications are on': 'الإشعارات مفعّلة', 'Test alert sound': 'تجربة صوت التنبيه', 'Choose a tone from your phone': 'اختر نغمة من هاتفك', 'Use default tone': 'استخدام النغمة الافتراضية', 'Alert tone:': 'نغمة التنبيه:', 'Default': 'افتراضية', 'That file is too large (max 1.5 MB)': 'الملف كبير جداً (الحد 1.5 ميغابايت)', 'Tone saved': 'تم حفظ النغمة', 'Built-in tone': 'نغمة مدمجة', 'Classic': 'كلاسيكي', 'Chime': 'رنين', 'Bell': 'جرس', 'Alarm': 'إنذار', 'Digital': 'رقمي', 'Soft': 'هادئ', 'If the phone file picker does not open, open this page in your browser (Chrome or Safari) instead of inside Claude, or use a built-in tone.': 'إذا لم يفتح اختيار الملفات، افتح هذه الصفحة في المتصفح (Chrome أو Safari) بدلاً من داخل Claude، أو استخدم نغمة مدمجة.'});
 function alerts() {
   var s = state.settings, out = [], mk = monthKeyNow(), spend = {};
   state.entries.forEach(function (e) { if (e.type === 'expense' && e.date.slice(0, 7) === mk) spend[e.cat] = (spend[e.cat] || 0) + entryBoth(e, s).syp; });
@@ -569,10 +570,63 @@ function alertsHtml() {
 }
 function showNote(x) {
   try {
-    if (navigator.serviceWorker && /^https?:/.test(location.protocol)) { navigator.serviceWorker.ready.then(function (r) { return r.showNotification('Masrufati', { body: x, icon: 'icon-5-coins.png' }); }).catch(function () {}); }
+    if (navigator.serviceWorker && /^https?:/.test(location.protocol)) { navigator.serviceWorker.ready.then(function (r) { return r.showNotification('Masrufati', { body: x, icon: 'icon-5-coins.png', vibrate: [200, 100, 200], silent: false, renotify: true, tag: 'masrufati-' + x.length }); }).catch(function () {}); }
     else new Notification('Masrufati', { body: x });
   } catch (e) {}
 }
+var audioCtx = null, pendingTone = null;
+function getAC() { try { if (!audioCtx) { var AC = window.AudioContext || window.webkitAudioContext; if (AC) audioCtx = new AC(); } } catch (e) {} return audioCtx; }
+var TONES = {
+  classic: { w: 'sine', u: [880, 660, 880, 660, 880], s: [740, 988], g: 0.22, d: 0.18 },
+  chime: { w: 'sine', u: [784, 988, 1175, 784, 988, 1175], s: [784, 1175], g: 0.3, d: 0.28 },
+  bell: { w: 'triangle', u: [1319, 1047, 1319, 1047], s: [1319, 1047], g: 0.45, d: 0.4 },
+  alarm: { w: 'square', u: [880, 880, 880, 880, 880, 880], s: [880, 880], g: 0.16, d: 0.1 },
+  digital: { w: 'square', u: [1200, 1500, 1200, 1500, 1200, 1500], s: [1200, 1500], g: 0.12, d: 0.08 },
+  soft: { w: 'sine', u: [523, 659, 784, 1047], s: [523, 784], g: 0.35, d: 0.3 }
+};
+var TONE_NAMES = { classic: 'Classic', chime: 'Chime', bell: 'Bell', alarm: 'Alarm', digital: 'Digital', soft: 'Soft' };
+function curPreset() { var k = 'classic'; try { k = localStorage.getItem('daftar-tonepreset') || 'classic'; } catch (e) {} return TONES[k] ? k : 'classic'; }
+function beep(c, t0, f, d, w) {
+  var o = c.createOscillator(), g = c.createGain();
+  o.type = w || 'sine'; o.frequency.value = f;
+  g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(w === 'square' ? 0.35 : 0.6, t0 + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t0 + d);
+  o.connect(g); g.connect(c.destination); o.start(t0); o.stop(t0 + d + 0.05);
+}
+function loadTone() { try { return JSON.parse(localStorage.getItem('daftar-tone') || 'null'); } catch (e) { return null; } }
+function toneFile(file) {
+  if (!file) return;
+  if (file.size > 1.5 * 1024 * 1024) { toast(t('That file is too large (max 1.5 MB)')); return; }
+  var rd = new FileReader();
+  rd.onload = function () {
+    try { localStorage.setItem('daftar-tone', JSON.stringify({ name: file.name, data: String(rd.result) })); }
+    catch (e) { toast(t('That file is too large (max 1.5 MB)')); return; }
+    toast(t('Tone saved')); playAlertTone(false); render();
+  };
+  rd.onerror = function () { toast(t('Could not read that file')); };
+  rd.readAsDataURL(file);
+}
+function playAlertTone(urgent) {
+  try { if (navigator.vibrate) navigator.vibrate(urgent ? [200, 100, 200, 100, 200] : [200]); } catch (e) {}
+  var ct = loadTone();
+  if (ct && ct.data) {
+    try {
+      var au = new Audio(ct.data), pr = au.play();
+      setTimeout(function () { try { au.pause(); } catch (e) {} }, 10000);
+      if (pr && pr.catch) pr.catch(function () { pendingTone = urgent; });
+      return;
+    } catch (e) {}
+  }
+  var c = getAC(); if (!c) return;
+  var go = function () { var n = c.currentTime + 0.05, T = TONES[curPreset()]; (urgent ? T.u : T.s).forEach(function (f, i) { beep(c, n + i * T.g, f, T.d, T.w); }); };
+  if (c.state === 'running') { go(); return; }
+  pendingTone = urgent; /* browser blocks sound until the first tap; play it then */
+  c.resume().then(function () { if (c.state === 'running' && pendingTone !== null) { pendingTone = null; go(); } }).catch(function () {});
+}
+function unlockAudio() {
+  var c = getAC(); if (!c) return;
+  c.resume().then(function () { if (c.state === 'running' && pendingTone !== null) { var u = pendingTone; pendingTone = null; playAlertTone(u); } }).catch(function () {});
+}
+['pointerdown', 'touchstart', 'keydown', 'click'].forEach(function (ev) { document.addEventListener(ev, unlockAudio, { passive: true }); });
 function notifyAlerts() {
   var day = todayStr(), st = {};
   try { st = JSON.parse(localStorage.getItem('daftar-alerts') || '{}'); } catch (e) {}
@@ -582,6 +636,7 @@ function notifyAlerts() {
   fresh.forEach(function (a) { st.k[a.k] = 1; });
   try { localStorage.setItem('daftar-alerts', JSON.stringify(st)); } catch (e) {}
   if (window.Notification && Notification.permission === 'granted') fresh.forEach(function (a) { showNote(a.x); });
+  playAlertTone(fresh.some(function (a) { return a.c === 'expense'; }));
   setTimeout(function () { toast(fresh[0].x); }, 2900);
 }
 function budgetCard(s) {
@@ -589,7 +644,7 @@ function budgetCard(s) {
     s.cats.expense.map(function (c, i) { return '<label class="field"><span dir="auto">' + esc(t(c)) + '</span><input type="text" class="inp numin" id="bud-' + i + '" inputmode="decimal" autocomplete="off" placeholder="0" value="' + esc(s.budgets && s.budgets[c] ? String(s.budgets[c]) : '') + '"></label>'; }).join('') +
     '<div class="actions"><span class="sp"></span><button class="btn primary" data-action="budget-save">' + t('Save budgets') + '</button></div></div>' +
     '<div class="card stack"><h3>' + t('Notifications') + '</h3><p class="alt" style="direction:inherit">' + t('Alerts appear on the Overview and Debts tabs. Phone notifications work only while the app is open.') + '</p>' +
-    (window.Notification && Notification.permission === 'granted' ? '<p>' + t('Notifications are on') + '</p>' : window.Notification ? '<div class="actions"><button class="btn" data-action="notif-enable">' + t('Turn on notifications') + '</button></div>' : '') + '</div>';
+    (window.Notification && Notification.permission === 'granted' ? '<p>' + t('Notifications are on') + '</p>' : window.Notification ? '<div class="actions"><button class="btn" data-action="notif-enable">' + t('Turn on notifications') + '</button></div>' : '') + '<p class="alt" style="direction:inherit">' + t('Alert tone:') + ' <b dir="auto">' + esc((loadTone() || {}).name || t('Default')) + '</b></p><label class="alt" for="tonePreset" style="direction:inherit">' + t('Built-in tone') + '</label><select class="inp" id="tonePreset">' + Object.keys(TONES).map(function (k) { return '<option value="' + k + '"' + (!loadTone() && curPreset() === k ? ' selected' : '') + '>' + t(TONE_NAMES[k]) + '</option>'; }).join('') + '</select><div class="actions"><button class="btn" data-action="tone-pick">🎵 ' + t('Choose a tone from your phone') + '</button>' + (loadTone() ? '<button class="btn" data-action="tone-reset">' + t('Use default tone') + '</button>' : '') + '<button class="btn" data-action="sound-test">🔔 ' + t('Test alert sound') + '</button></div><p class="alt" style="direction:inherit">' + t('If the phone file picker does not open, open this page in your browser (Chrome or Safari) instead of inside Claude, or use a built-in tone.') + '</p></div>';
 }
 function t(s) { return LANG === 'ar' && AR[s] ? AR[s] : s; }
 
@@ -1184,6 +1239,9 @@ document.addEventListener('click', function (ev) {
       state.settings.budgets = {};
       state.settings.cats.expense.forEach(function (c, i) { var v = parseNum($('#bud-' + i).value); if (v > 0) state.settings.budgets[c] = v; });
       commit(); toast(t('Budgets saved')); break;
+    case 'sound-test': playAlertTone(true); break;
+    case 'tone-pick': $('#toneFile').value = ''; $('#toneFile').click(); break;
+    case 'tone-reset': try { localStorage.removeItem('daftar-tone'); } catch (e) {} render(); break;
     case 'notif-enable': if (window.Notification) Notification.requestPermission().then(function () { render(); }); break;
     case 'save-entry': saveEntry(); break;
     case 'save-debt': saveDebt(); break;
@@ -1240,6 +1298,8 @@ document.addEventListener('input', function (ev) {
 document.addEventListener('change', function (ev) {
   if (ev.target.id === 'fcat') { ui.f.cat = ev.target.value; renderTxList(); }
   if (ev.target.id === 'importFile') importFile(ev.target.files && ev.target.files[0]);
+  if (ev.target.id === 'tonePreset') { try { localStorage.setItem('daftar-tonepreset', ev.target.value); localStorage.removeItem('daftar-tone'); } catch (e) {} playAlertTone(false); render(); }
+  if (ev.target.id === 'toneFile') toneFile(ev.target.files && ev.target.files[0]);
 });
 document.addEventListener('keydown', function (ev) {
   if (ev.key === 'Escape') { if (modal) closeModal(); else if (ui.popOpen) { closePop(); $('#rateChip').focus(); } return; }
