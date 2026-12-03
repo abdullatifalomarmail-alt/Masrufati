@@ -567,6 +567,12 @@ function alertsHtml() {
   var a = alerts(); if (!a.length) return '';
   return '<div class="stack" style="margin-bottom:16px">' + a.map(function (x) { return '<div class="card" role="status" dir="auto" style="border-color:var(--' + x.c + ');background:var(--' + x.c + '-soft)">⚠ ' + esc(x.x) + '</div>'; }).join('') + '</div>';
 }
+function showNote(x) {
+  try {
+    if (navigator.serviceWorker && /^https?:/.test(location.protocol)) { navigator.serviceWorker.ready.then(function (r) { return r.showNotification('Masrufati', { body: x, icon: 'icon-5-coins.png' }); }).catch(function () {}); }
+    else new Notification('Masrufati', { body: x });
+  } catch (e) {}
+}
 function notifyAlerts() {
   var day = todayStr(), st = {};
   try { st = JSON.parse(localStorage.getItem('daftar-alerts') || '{}'); } catch (e) {}
@@ -575,7 +581,7 @@ function notifyAlerts() {
   if (!fresh.length) return;
   fresh.forEach(function (a) { st.k[a.k] = 1; });
   try { localStorage.setItem('daftar-alerts', JSON.stringify(st)); } catch (e) {}
-  if (window.Notification && Notification.permission === 'granted') fresh.forEach(function (a) { try { new Notification('Masrufati', { body: a.x }); } catch (e) {} });
+  if (window.Notification && Notification.permission === 'granted') fresh.forEach(function (a) { showNote(a.x); });
   setTimeout(function () { toast(fresh[0].x); }, 2900);
 }
 function budgetCard(s) {
