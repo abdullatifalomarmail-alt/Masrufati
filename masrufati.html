@@ -1,7 +1,7 @@
 <!doctype html><html><head><link rel="manifest" href="masrufati.webmanifest"><meta name="theme-color" content="#2D4FD6"><link rel="apple-touch-icon" href="icon-5-coins.png"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Masrufati</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@400;500;700;800&display=swap">
 <style>
 /* Layout: sticky bar (name, language, live rate chip, tabs) over one column up to 920px. Money is always shown in SYP and USD together. English and Arabic (right to left) share one layout. */
 :root {
@@ -21,9 +21,9 @@
   --warn: #8F5200;
   --warn-soft: #FCEBCB;
   --scrim: rgba(10, 14, 28, 0.5);
-  --font-display: "Space Grotesk", "Noto Sans Arabic", system-ui, sans-serif;
-  --font-body: "Inter", "Noto Sans Arabic", system-ui, "Segoe UI", Tahoma, sans-serif;
-  --font-num: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  --font-display: "Tajawal", "Space Grotesk", "Noto Sans Arabic", system-ui, sans-serif;
+  --font-body: "Tajawal", "Inter", "Noto Sans Arabic", system-ui, "Segoe UI", Tahoma, sans-serif;
+  --font-num: "Tajawal", "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -546,7 +546,7 @@ function voiceApply(txt) {
     closeModal(); commit(); toast(t('Transaction added'));
   });
 }
-Object.assign(AR, {'Try again': 'حاول مجدداً', 'Payment': 'دفعة', 'No open debt matches that name.': 'لا يوجد دين مفتوح بهذا الاسم.', 'over budget': 'تجاوزت الميزانية', 'of budget used': 'من الميزانية مستخدم', 'Missed payment': 'دفعة فائتة', 'Monthly budgets': 'الميزانيات الشهرية', 'Get an alert at 80% and when a category goes over. Amounts in SYP per month. Leave blank for no limit.': 'تنبيه عند ٨٠٪ وعند تجاوز الفئة للحد. المبالغ بالليرة شهرياً. اتركه فارغاً لعدم وجود حد.', 'Save budgets': 'حفظ الميزانيات', 'Budgets saved': 'تم حفظ الميزانيات', 'Notifications': 'الإشعارات', 'Turn on notifications': 'تفعيل الإشعارات', 'Alerts appear on the Overview and Debts tabs. Phone notifications work only while the app is open.': 'تظهر التنبيهات في تبويبي النظرة العامة والديون. إشعارات الهاتف تعمل فقط والتطبيق مفتوح.', 'Notifications are on': 'الإشعارات مفعّلة', 'Test alert sound': 'تجربة صوت التنبيه', 'Choose a tone from your phone': 'اختر نغمة من هاتفك', 'Use default tone': 'استخدام النغمة الافتراضية', 'Alert tone:': 'نغمة التنبيه:', 'Default': 'افتراضية', 'That file is too large (max 1.5 MB)': 'الملف كبير جداً (الحد 1.5 ميغابايت)', 'Tone saved': 'تم حفظ النغمة', 'Built-in tone': 'نغمة مدمجة', 'Classic': 'كلاسيكي', 'Chime': 'رنين', 'Bell': 'جرس', 'Alarm': 'إنذار', 'Digital': 'رقمي', 'Soft': 'هادئ', 'If the phone file picker does not open, open this page in your browser (Chrome or Safari) instead of inside Claude, or use a built-in tone.': 'إذا لم يفتح اختيار الملفات، افتح هذه الصفحة في المتصفح (Chrome أو Safari) بدلاً من داخل Claude، أو استخدم نغمة مدمجة.'});
+Object.assign(AR, {'Try again': 'حاول مجدداً', 'Payment': 'دفعة', 'No open debt matches that name.': 'لا يوجد دين مفتوح بهذا الاسم.', 'over budget': 'تجاوزت الميزانية', 'of budget used': 'من الميزانية مستخدم', 'Missed payment': 'دفعة فائتة', 'Monthly budgets': 'الميزانيات الشهرية', 'Get an alert at 80% and when a category goes over. Amounts in SYP per month. Leave blank for no limit.': 'تنبيه عند ٨٠٪ وعند تجاوز الفئة للحد. المبالغ بالليرة شهرياً. اتركه فارغاً لعدم وجود حد.', 'Save budgets': 'حفظ الميزانيات', 'Budgets saved': 'تم حفظ الميزانيات', 'Notifications': 'الإشعارات', 'Turn on notifications': 'تفعيل الإشعارات', 'Alerts appear on the Overview and Debts tabs. Phone notifications work only while the app is open.': 'تظهر التنبيهات في تبويبي النظرة العامة والديون. إشعارات الهاتف تعمل فقط والتطبيق مفتوح.', 'Notifications are on': 'الإشعارات مفعّلة', 'Test alert sound': 'تجربة صوت التنبيه', 'Choose a tone from your phone': 'اختر نغمة من هاتفك', 'Use default tone': 'استخدام النغمة الافتراضية', 'Alert tone:': 'نغمة التنبيه:', 'Default': 'افتراضية', 'That file is too large (max 1.5 MB)': 'الملف كبير جداً (الحد 1.5 ميغابايت)', 'Tone saved': 'تم حفظ النغمة', 'Shared ledger': 'دفتر مشترك', 'Use the same code on both phones to see each other’s entries. Needs internet.': 'استخدم نفس الرمز على الهاتفين لترى إدخالات بعضكما. يحتاج إنترنت.', 'Connected with code': 'متصل بالرمز', 'Ledger code': 'رمز الدفتر', 'Create new code': 'إنشاء رمز جديد', 'Connect': 'اتصال', 'Sync now': 'مزامنة الآن', 'Share code': 'مشاركة الرمز', 'Disconnect': 'قطع الاتصال', 'Synced': 'تمت المزامنة', 'Syncing…': 'جارٍ المزامنة…', 'No internet, will retry': 'لا يوجد إنترنت، ستتم إعادة المحاولة', 'Cannot access the shared ledger (check the Firebase rules and keys)': 'تعذّر الوصول إلى الدفتر المشترك (تحقق من قواعد ومفاتيح Firebase)', 'Sync is not set up in this app yet': 'لم يتم إعداد المزامنة في هذا التطبيق بعد', 'The ledger is too large to share. Export a backup and erase older data.': 'الدفتر كبير جداً للمشاركة. صدّر نسخة احتياطية واحذف البيانات القديمة.', 'Connected': 'تم الاتصال', 'Disconnected': 'تم قطع الاتصال', 'Code must be at least 8 letters or digits': 'يجب أن يكون الرمز ٨ أحرف أو أرقام على الأقل', 'Code copied': 'تم نسخ الرمز', 'Built-in tone': 'نغمة مدمجة', 'Classic': 'كلاسيكي', 'Chime': 'رنين', 'Bell': 'جرس', 'Alarm': 'إنذار', 'Digital': 'رقمي', 'Soft': 'هادئ', 'If the phone file picker does not open, open this page in your browser (Chrome or Safari) instead of inside Claude, or use a built-in tone.': 'إذا لم يفتح اختيار الملفات، افتح هذه الصفحة في المتصفح (Chrome أو Safari) بدلاً من داخل Claude، أو استخدم نغمة مدمجة.'});
 function alerts() {
   var s = state.settings, out = [], mk = monthKeyNow(), spend = {};
   state.entries.forEach(function (e) { if (e.type === 'expense' && e.date.slice(0, 7) === mk) spend[e.cat] = (spend[e.cat] || 0) + entryBoth(e, s).syp; });
@@ -644,6 +644,7 @@ function budgetCard(s) {
   return '<div class="card stack"><h3>' + t('Paste a backup') + '</h3><p class="alt" style="direction:inherit">' + t('Paste the backup text here, then tap Import.') + '</p><textarea class="inp" id="paste-bk" rows="4" dir="ltr" style="font-family:var(--font-num);font-size:12px" placeholder="{ ... }"></textarea><div class="actions"><span class="sp"></span><button class="btn primary" data-action="import-paste">' + t('Import') + '</button></div></div>' + '<div class="card stack"><h3>' + t('Monthly budgets') + '</h3><p class="alt" style="direction:inherit">' + t('Get an alert at 80% and when a category goes over. Amounts in SYP per month. Leave blank for no limit.') + '</p>' +
     s.cats.expense.map(function (c, i) { return '<label class="field"><span dir="auto">' + esc(t(c)) + '</span><input type="text" class="inp numin" id="bud-' + i + '" inputmode="decimal" autocomplete="off" placeholder="0" value="' + esc(s.budgets && s.budgets[c] ? String(s.budgets[c]) : '') + '"></label>'; }).join('') +
     '<div class="actions"><span class="sp"></span><button class="btn primary" data-action="budget-save">' + t('Save budgets') + '</button></div></div>' +
+    cloudCardHtml() +
     '<div class="card stack"><h3>' + t('Notifications') + '</h3><p class="alt" style="direction:inherit">' + t('Alerts appear on the Overview and Debts tabs. Phone notifications work only while the app is open.') + '</p>' +
     (window.Notification && Notification.permission === 'granted' ? '<p>' + t('Notifications are on') + '</p>' : window.Notification ? '<div class="actions"><button class="btn" data-action="notif-enable">' + t('Turn on notifications') + '</button></div>' : '') + '<p class="alt" style="direction:inherit">' + t('Alert tone:') + ' <b dir="auto">' + esc((loadTone() || {}).name || t('Default')) + '</b></p><label class="alt" for="tonePreset" style="direction:inherit">' + t('Built-in tone') + '</label><select class="inp" id="tonePreset">' + Object.keys(TONES).map(function (k) { return '<option value="' + k + '"' + (!loadTone() && curPreset() === k ? ' selected' : '') + '>' + t(TONE_NAMES[k]) + '</option>'; }).join('') + '</select><div class="actions"><button class="btn" data-action="tone-pick">🎵 ' + t('Choose a tone from your phone') + '</button>' + (loadTone() ? '<button class="btn" data-action="tone-reset">' + t('Use default tone') + '</button>' : '') + '<button class="btn" data-action="sound-test">🔔 ' + t('Test alert sound') + '</button></div><p class="alt" style="direction:inherit">' + t('If the phone file picker does not open, open this page in your browser (Chrome or Safari) instead of inside Claude, or use a built-in tone.') + '</p></div>';
 }
@@ -750,6 +751,128 @@ function renderSyncNote() {
     error: syncMsg || 'The last change could not be saved to your account. It is still kept on this device. Export a backup to be safe.'
   }[sync]);
 }
+/* ---------- shared ledger (two or more phones, via Firebase Firestore REST) ---------- */
+var CLOUD = { apiKey: 'AIzaSyDrGJ3eLzwLO_Z99whY99MQLLpOC3yLRiI', projectId: 'masrufati-804c3' };
+var cloud = { busy: false, again: false, timer: null, status: '', at: '', pendingRender: false };
+function stable(v) {
+  if (Array.isArray(v)) return '[' + v.map(stable).join(',') + ']';
+  if (v && typeof v === 'object') return '{' + Object.keys(v).sort().map(function (k) { return JSON.stringify(k) + ':' + stable(v[k]); }).join(',') + '}';
+  return JSON.stringify(v === undefined ? null : v);
+}
+function cloudCfg() { try { return JSON.parse(localStorage.getItem('daftar-sync') || 'null'); } catch (e) { return null; } }
+function cmeta() { try { return JSON.parse(localStorage.getItem('daftar-syncmeta') || 'null') || {}; } catch (e) { return {}; } }
+function saveCmeta(m) { try { localStorage.setItem('daftar-syncmeta', JSON.stringify(m)); } catch (e) {} }
+function cloudReady() { return CLOUD.apiKey && CLOUD.apiKey.indexOf('PASTE') !== 0 && CLOUD.projectId && CLOUD.projectId.indexOf('PASTE') !== 0; }
+function noU(x) { var c = Object.assign({}, x); delete c.u; return stable(c); }
+function settingsSync() { var c = Object.assign({}, state.settings); delete c.lang; return c; }
+function computePrev() {
+  var e = {}, d = {};
+  state.entries.forEach(function (x) { if (!x.sample) e[x.id] = noU(x); });
+  state.debts.forEach(function (x) { if (!x.sample) d[x.id] = noU(x); });
+  return { e: e, d: d, s: stable(settingsSync()) };
+}
+function trackChanges() {
+  var m = cmeta(), now = Date.now(); m.tombs = m.tombs || {};
+  var prev = m.prev || { e: {}, d: {}, s: '' }, cur = computePrev();
+  state.entries.forEach(function (x) { if (!x.sample && prev.e[x.id] !== cur.e[x.id]) x.u = now; });
+  state.debts.forEach(function (x) { if (!x.sample && prev.d[x.id] !== cur.d[x.id]) x.u = now; });
+  Object.keys(prev.e).forEach(function (id) { if (!(id in cur.e)) m.tombs[id] = now; });
+  Object.keys(prev.d).forEach(function (id) { if (!(id in cur.d)) m.tombs[id] = now; });
+  if (m.init && prev.s !== cur.s) m.settingsAt = now;
+  m.init = true; m.prev = cur; saveCmeta(m); saveLocal();
+}
+function pack() {
+  var m = cmeta();
+  return { v: 1, entries: state.entries.filter(function (x) { return !x.sample; }), debts: state.debts.filter(function (x) { return !x.sample; }), settings: settingsSync(), settingsAt: m.settingsAt || 0, tombs: m.tombs || {} };
+}
+function mergeLedger(L, R) {
+  var tombs = Object.assign({}, R.tombs || {});
+  Object.keys(L.tombs || {}).forEach(function (k) { tombs[k] = Math.max(tombs[k] || 0, L.tombs[k]); });
+  var pick = function (a, b) {
+    var map = {};
+    (b || []).concat(a || []).forEach(function (x) { var o = map[x.id]; if (!o || (x.u || 0) >= (o.u || 0)) map[x.id] = x; });
+    return Object.keys(map).map(function (id) { return map[id]; }).filter(function (x) { return !(tombs[x.id] >= (x.u || 0) && tombs[x.id]); });
+  };
+  var useLocal = (L.settingsAt || 0) > (R.settingsAt || 0);
+  return { v: 1, entries: pick(L.entries, R.entries), debts: pick(L.debts, R.debts), settings: useLocal ? L.settings : (R.settings || L.settings), settingsAt: Math.max(L.settingsAt || 0, R.settingsAt || 0), tombs: tombs };
+}
+function applyMerged(M) {
+  var lang = state.settings.lang;
+  state = normalize(Object.assign({}, state, { entries: M.entries, debts: M.debts, settings: Object.assign({}, M.settings, { lang: lang }) }));
+  var m = cmeta(); m.tombs = M.tombs; m.settingsAt = M.settingsAt; m.init = true; m.prev = computePrev(); saveCmeta(m);
+  saveLocal();
+  var ae = document.activeElement;
+  if (ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName) && $('#view') && $('#view').contains(ae)) cloud.pendingRender = true; else render();
+}
+function setCloudStatus(k) {
+  cloud.status = k;
+  var el = $('#cloudStatus'); if (!el) return;
+  var tx = { ok: t('Synced') + (cloud.at ? ' · ' + cloud.at : ''), busy: t('Syncing…'), offline: t('No internet, will retry'), rules: t('Cannot access the shared ledger (check the Firebase rules and keys)'), config: t('Sync is not set up in this app yet') };
+  el.textContent = tx[k] || '';
+}
+async function syncNow() {
+  var cfg = cloudCfg(); if (!cfg || !cfg.code || !state) return;
+  if (!cloudReady()) { setCloudStatus('config'); return; }
+  if (cloud.busy) { cloud.again = true; return; }
+  cloud.busy = true; setCloudStatus('busy');
+  var url = 'https://firestore.googleapis.com/v1/projects/' + CLOUD.projectId + '/databases/(default)/documents/ledgers/' + encodeURIComponent(cfg.code);
+  try {
+    var done = false;
+    for (var tries = 0; tries < 4 && !done; tries++) {
+      trackChanges();
+      var res = await fetch(url + '?key=' + encodeURIComponent(CLOUD.apiKey), { cache: 'no-store' });
+      var remote = null, ut = null;
+      if (res.status === 200) { var j = await res.json(); ut = j.updateTime; try { remote = JSON.parse(j.fields.data.stringValue); } catch (e) { remote = null; } }
+      else if (res.status !== 404) { var er = new Error('http'); er.code = res.status; throw er; }
+      var local = pack(), merged = remote ? mergeLedger(local, remote) : local;
+      if (stable(merged) !== stable(local)) applyMerged(merged);
+      if (remote && stable(merged) === stable(remote)) { done = true; break; }
+      var body = JSON.stringify({ fields: { data: { stringValue: JSON.stringify(merged) } } });
+      if (body.length > 900 * 1024) { toast(t('The ledger is too large to share. Export a backup and erase older data.')); done = true; break; }
+      var pre = ut ? 'currentDocument.updateTime=' + encodeURIComponent(ut) : 'currentDocument.exists=false';
+      var pr = await fetch(url + '?key=' + encodeURIComponent(CLOUD.apiKey) + '&updateMask.fieldPaths=data&' + pre, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: body });
+      if (pr.ok) done = true;
+      else if (pr.status === 401 || pr.status === 403) { var er2 = new Error('http'); er2.code = pr.status; throw er2; }
+    }
+    cloud.at = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    setCloudStatus('ok');
+    if (cloud.pendingRender) { var a2 = document.activeElement; if (!(a2 && /^(INPUT|TEXTAREA|SELECT)$/.test(a2.tagName))) { cloud.pendingRender = false; render(); } }
+  } catch (e) {
+    setCloudStatus(e && (e.code === 401 || e.code === 403 || e.code === 400) ? 'rules' : 'offline');
+  } finally {
+    cloud.busy = false;
+    if (cloud.again) { cloud.again = false; setTimeout(syncNow, 300); }
+  }
+}
+function scheduleCloud() { if (!cloudCfg()) return; clearTimeout(cloud.timer); cloud.timer = setTimeout(syncNow, 1200); }
+function cloudConnect(code) {
+  state.entries = state.entries.filter(function (e) { return !e.sample; });
+  state.debts = state.debts.filter(function (d) { return !d.sample; });
+  try { localStorage.setItem('daftar-sync', JSON.stringify({ code: code })); localStorage.removeItem('daftar-syncmeta'); } catch (e) {}
+  saveLocal(); render(); toast(t('Connected')); syncNow();
+}
+function genCode() {
+  var al = 'abcdefghjkmnpqrstuvwxyz23456789', out = '', r = new Uint8Array(12);
+  try { crypto.getRandomValues(r); } catch (e) { for (var i = 0; i < 12; i++) r[i] = Math.floor(Math.random() * 256); }
+  for (var k = 0; k < 12; k++) out += al[r[k] % al.length];
+  return out;
+}
+function cloudCardHtml() {
+  var cfg = cloudCfg();
+  var h = '<div class="card stack"><h3>' + t('Shared ledger') + '</h3><p class="alt" style="direction:inherit">' + t('Use the same code on both phones to see each other’s entries. Needs internet.') + '</p>';
+  if (cfg && cfg.code) {
+    h += '<p>' + t('Connected with code') + ': <b dir="ltr" style="font-family:var(--font-num);user-select:all">' + esc(cfg.code) + '</b></p><p class="alt" id="cloudStatus" style="direction:inherit"></p>' +
+      '<div class="actions"><button class="btn" data-action="sync-now">' + t('Sync now') + '</button><button class="btn" data-action="sync-share">' + t('Share code') + '</button><button class="btn" data-action="sync-off">' + t('Disconnect') + '</button></div>';
+  } else {
+    h += '<input type="text" class="inp" id="sync-code" dir="ltr" autocomplete="off" autocapitalize="none" placeholder="' + esc(t('Ledger code')) + '">' +
+      '<div class="actions"><button class="btn" data-action="sync-gen">' + t('Create new code') + '</button><button class="btn primary" data-action="sync-connect">' + t('Connect') + '</button></div>';
+  }
+  return h + '</div>';
+}
+setInterval(function () { if (!document.hidden) syncNow(); }, 12000);
+document.addEventListener('visibilitychange', function () { if (!document.hidden) syncNow(); });
+window.addEventListener('online', function () { syncNow(); });
+setTimeout(syncNow, 1500);
 function commit() {
   state.updatedAt = Date.now();
   saveLocal();
@@ -757,6 +880,7 @@ function commit() {
   render();
 }
 function scheduleSave() {
+  scheduleCloud();
   if (!dbDoc) { setSync('local'); return; }
   setSync('saving');
   clearTimeout(saveT);
@@ -1241,6 +1365,18 @@ document.addEventListener('click', function (ev) {
       state.settings.cats.expense.forEach(function (c, i) { var v = parseNum($('#bud-' + i).value); if (v > 0) state.settings.budgets[c] = v; });
       commit(); toast(t('Budgets saved')); break;
     case 'sound-test': playAlertTone(true); break;
+    case 'sync-gen': $('#sync-code').value = genCode(); break;
+    case 'sync-connect':
+      var sc = ($('#sync-code').value || '').trim().toLowerCase().replace(/[^a-z0-9]/g, '');
+      if (sc.length < 8) { toast(t('Code must be at least 8 letters or digits')); break; }
+      cloudConnect(sc); break;
+    case 'sync-now': syncNow(); break;
+    case 'sync-share':
+      var cc = (cloudCfg() || {}).code || '';
+      if (navigator.share) navigator.share({ text: cc }).catch(function () {});
+      else { try { navigator.clipboard.writeText(cc); toast(t('Code copied')); } catch (e) { toast(cc); } }
+      break;
+    case 'sync-off': try { localStorage.removeItem('daftar-sync'); localStorage.removeItem('daftar-syncmeta'); } catch (e) {} render(); toast(t('Disconnected')); break;
     case 'tone-pick': $('#toneFile').value = ''; $('#toneFile').click(); break;
     case 'tone-reset': try { localStorage.removeItem('daftar-tone'); } catch (e) {} render(); break;
     case 'notif-enable': if (window.Notification) Notification.requestPermission().then(function () { render(); }); break;
