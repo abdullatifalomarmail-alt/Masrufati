@@ -1,0 +1,6 @@
+{
+  "appId": "com.masrufati.app",
+  "appName": "Masrufati",
+  "webDir": "www",
+  "server": { "androidScheme": "https" }
+}
