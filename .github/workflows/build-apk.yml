@@ -1,0 +1,55 @@
+name: Build APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Prepare web files
+        run: |
+          mkdir -p www
+          cp masrufati.html www/index.html
+          cp masrufati.html www/masrufati.html
+          cp masrufati-sw.js masrufati.webmanifest icon-5-coins.png masrufati-192.png www/
+
+      - name: Create Android project
+        run: |
+          npm install
+          npx cap add android
+          npx cap sync android
+
+      - name: Vibrate permission and app icon
+        run: |
+          sed -i '0,/<application/s##<uses-permission android:name="android.permission.VIBRATE" />\n    <application#' android/app/src/main/AndroidManifest.xml
+          rm -f android/app/src/main/res/mipmap-anydpi-v26/ic_launcher*.xml
+          for d in android/app/src/main/res/mipmap-*; do
+            cp masrufati-192.png "$d/ic_launcher.png"
+            cp masrufati-192.png "$d/ic_launcher_round.png"
+            cp masrufati-192.png "$d/ic_launcher_foreground.png"
+          done
+
+      - name: Build debug APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Masrufati-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
