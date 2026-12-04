@@ -25,7 +25,7 @@ jobs:
           mkdir -p www
           cp masrufati.html www/index.html
           cp masrufati.html www/masrufati.html
-          cp masrufati-sw.js masrufati.webmanifest icon-5-coins.png masrufati-192.png www/
+          cp masrufati-sw.js masrufati.webmanifest icon-5-coins.png masrufati-192.png masrufati-icon-fg.png www/
 
       - name: Create Android project
         run: |
@@ -36,11 +36,28 @@ jobs:
       - name: Vibrate permission and app icon
         run: |
           sed -i '0,/<application/s##<uses-permission android:name="android.permission.VIBRATE" />\n    <application#' android/app/src/main/AndroidManifest.xml
-          rm -f android/app/src/main/res/mipmap-anydpi-v26/ic_launcher*.xml
-          for d in android/app/src/main/res/mipmap-*; do
-            cp masrufati-192.png "$d/ic_launcher.png"
-            cp masrufati-192.png "$d/ic_launcher_round.png"
-            cp masrufati-192.png "$d/ic_launcher_foreground.png"
+          R=android/app/src/main/res
+          mkdir -p $R/mipmap-anydpi-v26 $R/values
+          cat > $R/values/masrufati_icon.xml <<'EOF2'
+          <?xml version="1.0" encoding="utf-8"?>
+          <resources>
+              <color name="masrufati_icon_bg">#0E8F7E</color>
+          </resources>
+          EOF2
+          for f in ic_launcher ic_launcher_round; do
+            cat > $R/mipmap-anydpi-v26/$f.xml <<'EOF2'
+          <?xml version="1.0" encoding="utf-8"?>
+          <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+              <background android:drawable="@color/masrufati_icon_bg"/>
+              <foreground android:drawable="@mipmap/ic_launcher_foreground"/>
+          </adaptive-icon>
+          EOF2
+          done
+          for pair in mdpi:48:108 hdpi:72:162 xhdpi:96:216 xxhdpi:144:324 xxxhdpi:192:432; do
+            IFS=: read d s f <<< "$pair"
+            convert masrufati-icon-fg.png -resize ${f}x${f} $R/mipmap-$d/ic_launcher_foreground.png
+            convert icon-5-coins.png -resize ${s}x${s} $R/mipmap-$d/ic_launcher.png
+            cp $R/mipmap-$d/ic_launcher.png $R/mipmap-$d/ic_launcher_round.png
           done
 
       - name: Build debug APK
